@@ -84,6 +84,10 @@ python read_cube.py score --list cubes_1667.json --root FOLDER_WITH_CUBES --cent
 python read_cube.py read --cube cube.npy --corner Z Y X --voxel-um 9.362 --centre-line your_centre_line.csv --weights RUN/weights.pt --out ink.npy
 ```
 
+The cube builders read Zarr scan volumes and tifxyz page meshes and write NumPy NPZ cubes. The reader accepts a NumPy NPY cube and writes an NPY volume of ink scores.
+
+The companion script `read_zarr.py` reads a box from a Zarr or OME-Zarr scan and writes OME-Zarr. See `READ_ZARR.md`.
+
 **Training it again.** It took us about an hour on an RTX 3090, with 13 GB of card memory in use. The cubes for it need about 18.5 GB of downloads and another 9 GB of their own. Together with the test cubes that stays under the 30 GB download limit. On our PC all 1,500 teaching cubes and all 32 choosing cubes came out identical to the ones we used.
 
 ```
@@ -99,6 +103,7 @@ The three `--check` arguments go together. They score the 32 PHerc. 814 cubes af
 | File | What it is |
 |---|---|
 | `read_cube.py` | reader, scorer and self-test in one file |
+| `read_zarr.py`, `READ_ZARR.md` | reads a box straight from a Zarr or OME-Zarr scan and writes OME-Zarr, with its own instructions |
 | `build_cubes.py` | rebuilds the test cubes from the public files |
 | `build_training.py` | rebuilds the training cubes and the 32 choosing cubes from the public files |
 | `train.py` | the training script |
@@ -117,3 +122,5 @@ Scans, meshes, ink labels and the team's ink maps come from the Vesuvius Challen
 The `ink-labels` masks are such an asset. Their README points to a separate licence, `https://dl.ash2txt.org/LICENSE.txt`, which does not allow redistribution without the organisers' written approval, so this package copies none of them and draws none of them. `build_cubes.py` and `build_training.py` fetch them from the public server onto your own PC.
 
 Used: PHerc. 139 (scan volume 20250728140407; ink maps and masks drawn on 20260102150214), PHerc. 814 (20250804134230; masks drawn on 20260309142202) and PHerc. 1667 (20251217075048, 2.399 microns). Only the 2.399-micron scan of PHerc. 1667 was used.
+
+The six PHerc. 1667 page meshes are the team's copies mapped onto that 2.399-micron scan. Three of them (w013, w018, w023) date from March 2024, before that scan was taken; their original tracing volume is unverified. The 3.24 and 7.91 micron scans of this scroll are under the EduceLab Data License (EduceLab-Scrolls: Parsons, S., Parker, C. S., Chapman, C., Hayashida, M., & Seales, W. B., 2023). None of these scans or meshes is copied into this package.
